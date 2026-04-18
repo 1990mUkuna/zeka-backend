@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: zeka-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zeka
+      POSTGRES_PASSWORD: zeka
+      POSTGRES_DB: zeka
+    ports:
+      - "5432:5432"
+    volumes:
+      - zeka_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: zeka-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - zeka_redis_data:/data
+
+volumes:
+  zeka_postgres_data:
+  zeka_redis_data:
